@@ -27,4 +27,12 @@ public class AuthController {
         )).getBody();
     }
 
+    @PostMapping("/signin")
+    public Map<String,String> signin(@RequestBody RegisterRequest request){
+        User u = authService.signin(request);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Map.of(
+                "id", u.getId(), "email", u.getEmail(), "message", "Welcome back" + u.getUsername()+"!"
+        )).getBody();
+    }
+
 }
